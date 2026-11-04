@@ -14,6 +14,7 @@ from pathlib import Path
 
 from reportlab.lib.colors import Color
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
@@ -206,9 +207,12 @@ def pagina_um(c):
              "states; 15.1% of them bought more than once.")
 
     # ---- coluna da direita
-    foto_topo, foto_h = 212, 182
+    # a altura sai da proporcao do arquivo: esticar a foto deforma o rosto
+    foto_topo = 212
+    foto_w, foto_h_px = ImageReader(str(FOTO)).getSize()
+    foto_h = DIR_W * foto_h_px / foto_w
     c.drawImage(str(FOTO), DIR, y(foto_topo + foto_h), DIR_W, foto_h,
-                preserveAspectRatio=False, mask=None)
+                preserveAspectRatio=True, anchor="c", mask=None)
 
     t = f.etiqueta(DIR, foto_topo + foto_h + 20, "Contact")
     t += 11
@@ -356,12 +360,6 @@ def pagina_dois(c):
         c.drawString(DIR, y(td + 8.6), titulo)
         td += 10
         td = f.texto(DIR, td + 2, texto, corpo=8.2, largura=DIR_W)
-
-    lado = 172
-    foto_topo = max(te, td) + 26
-    foto_topo = min(foto_topo, 800 - 16 - lado)
-    c.drawImage(str(FOTO_QUADRADA), ESQ, y(foto_topo + lado), lado, lado,
-                preserveAspectRatio=False, mask=None)
 
     f.rodape(2)
     c.showPage()
