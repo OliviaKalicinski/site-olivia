@@ -200,16 +200,21 @@ def pagina_um(c):
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
 
+    t = f.etiqueta(ESQ, t + 24, "Selected growth results")
+    f.bullet(ESQ, t + 13,
+             "Reached 5,077 buyers in 598 municipalities across 26 Brazilian "
+             "states; 15.1% of them bought more than once.")
+
     # ---- coluna da direita
-    foto_topo, foto_h = 212, 222
+    foto_topo, foto_h = 212, 182
     c.drawImage(str(FOTO), DIR, y(foto_topo + foto_h), DIR_W, foto_h,
                 preserveAspectRatio=False, mask=None)
 
     t = f.etiqueta(DIR, foto_topo + foto_h + 20, "Contact")
     t += 11
     linhas = [(EMAIL, f"mailto:{EMAIL}"),
-              (SITE, f"https://{SITE}"),
               (LINKEDIN, f"https://{LINKEDIN}"),
+              ("See the full portfolio", f"https://{SITE}"),
               ("Rio de Janeiro, Brazil · GMT-3", None)]
     c.setFont("Helvetica", 8.2)
     for texto, url in linhas:
@@ -239,16 +244,6 @@ def pagina_um(c):
             "Brazil-based contractor. Open to international remote "
             "opportunities.", largura=DIR_W)
 
-    # o rodape da pagina carrega o endereco do portfolio, nao um slogan
-    c.setFillColor(VERMELHO)
-    c.setFont("Helvetica-Bold", 26)
-    c.drawString(ESQ, y(764), SITE)
-    larg = stringWidth(SITE, "Helvetica-Bold", 26)
-    c.linkURL(f"https://{SITE}", (ESQ, y(770), ESQ + larg, y(736)),
-              relative=0, thickness=0)
-    c.setFont("Helvetica", 8.4)
-    c.drawString(ESQ, y(782), "Selected work, written up in full.")
-
     f.rodape(1)
     c.showPage()
 
@@ -268,8 +263,6 @@ def pagina_dois(c):
     largura_toda = LARGURA - MARGEM * 2
     t = f.etiqueta(ESQ, 130, "Selected growth results / Lets Fly")
     resultados = [
-        "Reached 5,077 buyers in 598 municipalities across 26 Brazilian "
-        "states; 15.1% of them bought more than once.",
         "Found the purchase event firing on order creation instead of "
         "payment, which inflated every platform ROAS by about 12%, and the "
         "Meta click id being dropped between domains, leaving only 57% of "
