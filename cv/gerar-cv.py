@@ -191,8 +191,11 @@ def pagina_um(c):
         "233 active partners across 25 Brazilian states.",
         "Rebuilt a landing page: initiated checkout rose from 1.0% to 5.9%, "
         "attention on the page from 3.1s to 12.2s.",
-        "Build and maintain 20+ React/TypeScript landing pages, dashboards, "
-        "GA4 tracking and agent automations.",
+        "Run the business on 17 scheduled AI agents and 50+ reusable skills "
+        "I wrote: they watch the ad accounts, draft the work and write "
+        "decisions back to a knowledge base.",
+        "Build and maintain 20+ React/TypeScript landing pages, dashboards "
+        "and GA4 tracking.",
     ]
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
@@ -274,10 +277,11 @@ def pagina_dois(c):
         "landing page is now the budgeting rule.",
         "Identified an ad driving 29 of 63 purchases on 13% of spend. Fixing "
         "its destination helped lift weekly purchases from 34 to 40 and "
-        "reduce CPA from R$102 to R$95.",
-        "Diagnosed misleading free-shipping copy at checkout. After the "
-        "change, abandonment in the R$140–150 cart band fell from 53.7% "
-        "to 30.0%.",
+        "cut CPA by 7% in a single week.",
+        "Diagnosed misleading free-shipping copy at checkout: the banner "
+        "promised free shipping just above the band where carts were "
+        "dropping. One sentence changed; abandonment in that band fell "
+        "from 53.7% to 30.0%.",
     ]
     for texto in resultados:
         t = f.bullet(ESQ, t + 12, texto, largura=largura_toda)
@@ -318,11 +322,16 @@ def pagina_dois(c):
     # ---- direita: o que ela faz e onde estudou
     td = f.etiqueta(DIR, base, "Capabilities")
     blocos = [
-        ("Growth", ["Meta, Google & TikTok Ads", "Creator programmes",
-                    "Email & WhatsApp lifecycle", "CRO, checkout & pricing"]),
-        ("Data & build", ["GA4 · UTMs · SQL", "Dashboards · Shopify",
-                          "React · TypeScript", "HTML/CSS · Git",
-                          "Agent automation"]),
+        ("AI & automation", ["Scheduled agents · Claude Code",
+                             "Reusable skills & workflows",
+                             "Human-in-the-loop controls"]),
+        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
+                    "Paid media: Meta, Google, TikTok",
+                    "Creator & affiliate programmes",
+                    "Segmentation & A/B testing"]),
+        ("Data & build", ["Attribution · LTV · cohorts",
+                          "GA4 · UTMs · SQL · dashboards",
+                          "Shopify · React · TypeScript"]),
     ]
     for titulo, itens in blocos:
         td += 17
