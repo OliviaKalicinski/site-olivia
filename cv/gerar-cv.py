@@ -303,14 +303,18 @@ def pagina_dois(c):
     te = f.etiqueta(ESQ, t + 30, "Earlier experience")
     cargos = [
         ("Visual Artist", "Independent / Jan 2021 – Feb 2025",
-         "Ceramics, photography and installation. Awarded at Festival do "
-         "Minuto 2024; Casero Art Residency 2024; exhibitions at Casa da "
-         "Escada Colorida and EAV Parque Lage. Commissioned photography "
-         "and video."),
+         "Ceramics, photography and installation. Awarded for video at "
+         "Festival do Minuto 2024 (Nano Minuto). Selected twice on full "
+         "scholarship: the Casero Art Residency and a critical mentorship "
+         "with André Penteado. Exhibitions at Casa da Escada Colorida and "
+         "EAV Parque Lage, plus commissioned photography and video."),
         ("Project & Marketing Manager", "Sítio Solidão / Apr 2015 – May 2021",
-         "Created the trade marketing department and hired and trained a "
-         "team of 14. Managed key retail accounts including Zona Sul and "
-         "Hortifruti; led marketing, PR and operational improvements."),
+         "Professionalised a family food business. Created the trade "
+         "marketing department from scratch and hired and trained a team of "
+         "14; built the marketing and PR function. Implemented the ERP and "
+         "automated manual routines years before AI tooling, cutting the "
+         "work the team repeated every week. Managed key retail accounts "
+         "including Zona Sul and Hortifruti."),
         ("Trainee / Recruitment & Commercial", "Airswift / Feb 2014 – Mar 2015",
          "Recruitment and client-facing commercial work. Training in Houston "
          "with international teams."),
