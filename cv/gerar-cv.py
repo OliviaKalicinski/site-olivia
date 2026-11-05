@@ -311,10 +311,12 @@ def pagina_dois(c):
         ("Project & Marketing Manager", "Sítio Solidão / Apr 2015 – May 2021",
          "Professionalised a family food business. Created the trade "
          "marketing department from scratch and hired and trained a team of "
-         "14; built the marketing and PR function. Implemented the ERP and "
-         "automated manual routines years before AI tooling, cutting the "
-         "work the team repeated every week. Managed key retail accounts "
-         "including Zona Sul and Hortifruti."),
+         "14. Ran PR in-house and earned national newspaper and magazine "
+         "coverage and interviews; the products won two Brazilian gastronomy "
+         "awards and international ones. Implemented the ERP and automated "
+         "manual routines years before AI tooling, cutting the work the team "
+         "repeated every week. Managed key retail accounts including Zona "
+         "Sul and Hortifruti."),
         ("Trainee / Recruitment & Commercial", "Airswift / Feb 2014 – Mar 2015",
          "Recruitment and client-facing commercial work. Training in Houston "
          "with international teams."),
