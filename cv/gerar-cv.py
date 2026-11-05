@@ -197,13 +197,16 @@ def pagina_um(c):
         "Brazilian states.",
         "Rebuilt a landing page: initiated-checkout rate rose from 1.0% to "
         "5.9%, and average time on page from 3.1s to 12.2s.",
+        "Found one ad driving 29 of 63 purchases on 13% of spend and fixed "
+        "its landing page: weekly purchases rose from 34 to 40 and CPA fell "
+        "7% in a single week.",
     ]
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
 
     # ---- coluna da direita
     # a altura sai da proporcao do arquivo: esticar a foto deforma o rosto
-    foto_topo = 212
+    foto_topo = 196
     foto_w, foto_h_px = ImageReader(str(FOTO)).getSize()
     foto_h = DIR_W * foto_h_px / foto_w
     c.drawImage(str(FOTO), DIR, y(foto_topo + foto_h), DIR_W, foto_h,
@@ -239,9 +242,31 @@ def pagina_um(c):
         t += 11.6
 
     t = f.etiqueta(DIR, t + 13, "Work arrangement")
-    f.texto(DIR, t + 11,
-            "Brazil-based contractor. Open to international remote "
-            "opportunities.", largura=DIR_W)
+    t = f.texto(DIR, t + 11,
+                "Brazil-based contractor. Open to international remote "
+                "opportunities.", largura=DIR_W)
+
+    t = f.etiqueta(DIR, t + 17, "Capabilities")
+    blocos = [
+        ("AI & automation", ["Scheduled agents · Claude Code",
+                             "Reusable skills & workflows",
+                             "Human-in-the-loop controls"]),
+        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
+                    "Paid media: Meta, Google, TikTok",
+                    "Creator & affiliate programmes",
+                    "Segmentation & A/B testing"]),
+    ]
+    for titulo, itens in blocos:
+        t += 12
+        c.setFillColor(VERMELHO)
+        c.setFont("Helvetica-Bold", 9)
+        c.drawString(DIR, y(t + 9), titulo)
+        t += 12
+        c.setFillColor(TINTA)
+        c.setFont("Helvetica", 8.2)
+        for item in itens:
+            c.drawString(DIR, y(t + 8.2), item)
+            t += 10.8
 
     f.rodape(1)
     c.showPage()
@@ -261,9 +286,6 @@ def pagina_dois(c):
 
     t = f.etiqueta(ESQ, 130, "Selected growth results / Lets Fly")
     resultados = [
-        "Found one ad driving 29 of 63 purchases on 13% of spend and fixed "
-        "its landing page: weekly purchases rose from 34 to 40 and CPA fell "
-        "7% in a single week.",
         "Fixed measurement: purchase events firing before payment inflated "
         "ROAS by about 12% (250 orders), and Meta's cross-domain tracking "
         "identified only 57% of purchases. With both fixed, budget is now "
@@ -308,33 +330,17 @@ def pagina_dois(c):
         te += 10
         te = f.texto(ESQ, te + 4, texto, corpo=8.4)
 
-    # ---- direita: o que ela faz e onde estudou, do alto da pagina
-    td = f.etiqueta(DIR, 130, "Capabilities")
-    blocos = [
-        ("AI & automation", ["Scheduled agents · Claude Code",
-                             "Reusable skills & workflows",
-                             "Human-in-the-loop controls"]),
-        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
-                    "Paid media: Meta, Google, TikTok",
-                    "Creator & affiliate programmes",
-                    "Segmentation & A/B testing"]),
-        ("Data & build", ["Attribution · LTV · cohorts",
-                          "GA4 · UTMs · SQL · dashboards",
-                          "Shopify · React · TypeScript"]),
-    ]
-    for titulo, itens in blocos:
-        td += 17
-        c.setFillColor(VERMELHO)
-        c.setFont("Helvetica-Bold", 9)
-        c.drawString(DIR, y(td + 9), titulo)
-        td += 13
-        c.setFillColor(TINTA)
-        c.setFont("Helvetica", 8.2)
-        for item in itens:
-            c.drawString(DIR, y(td + 8.2), item)
-            td += 11.4
+    # ---- direita: ferramentas e formacao
+    td = f.etiqueta(DIR, 130, "Data & build")
+    td += 13
+    c.setFillColor(TINTA)
+    c.setFont("Helvetica", 8.2)
+    for item in ["Attribution · LTV · cohorts", "GA4 · UTMs · SQL",
+                 "Dashboards · Shopify", "React · TypeScript · Git"]:
+        c.drawString(DIR, y(td + 8.2), item)
+        td += 11.4
 
-    td = f.etiqueta(DIR, td + 14, "Education")
+    td = f.etiqueta(DIR, td + 16, "Education")
     formacao = [
         ("PUC-Rio / 2016",
          "Postgraduate, Governance in Family Businesses"),
