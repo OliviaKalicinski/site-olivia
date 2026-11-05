@@ -161,11 +161,11 @@ def pagina_um(c):
     # ---- coluna da esquerda
     t = f.etiqueta(ESQ, 196, "Profile")
     t = f.texto(ESQ, t + 11,
-                "I launch and grow DTC businesses, connecting paid acquisition, "
-                "creator-led creative, lifecycle and conversion. I lead the team, "
-                "own the acquisition P&L and build the technology behind the work, "
-                "including AI agent workflows that let a small team run every "
-                "growth channel.")
+                "I launch DTC brands and run the channels that bring customers "
+                "in: paid media, creators, lifecycle and conversion. I own the "
+                "acquisition P&L and decide by unit economics, not by platform "
+                "ROAS. And I build the system behind it, from the landing pages "
+                "to the AI agents that carry most of the daily production.")
     t = f.texto(ESQ, t + 14,
                 "Six years in a family business, a marketing internship at "
                 "L’Oréal and an independent visual arts practice inform "
@@ -259,7 +259,6 @@ def pagina_dois(c):
     c.drawString(ESQ, y(96), "Commercial thinking. Creative judgement. "
                              "Hands-on execution.")
 
-    largura_toda = LARGURA - MARGEM * 2
     t = f.etiqueta(ESQ, 130, "Selected growth results / Lets Fly")
     resultados = [
         "Found one ad driving 29 of 63 purchases on 13% of spend and fixed "
@@ -276,12 +275,10 @@ def pagina_dois(c):
         "React/TypeScript pages, dashboards and GA4 tracking.",
     ]
     for texto in resultados:
-        t = f.bullet(ESQ, t + 12, texto, largura=largura_toda)
+        t = f.bullet(ESQ, t + 12, texto)
 
-    base = t + 30
-
-    # ---- esquerda: empregos anteriores
-    te = f.etiqueta(ESQ, base, "Earlier experience")
+    # ---- esquerda: os resultados seguem nos empregos anteriores
+    te = f.etiqueta(ESQ, t + 30, "Earlier experience")
     cargos = [
         ("Visual Artist", "Independent / Jan 2021 – Feb 2025",
          "Ceramics, photography and installation. Awarded at Festival do "
@@ -311,8 +308,8 @@ def pagina_dois(c):
         te += 10
         te = f.texto(ESQ, te + 4, texto, corpo=8.4)
 
-    # ---- direita: o que ela faz e onde estudou
-    td = f.etiqueta(DIR, base, "Capabilities")
+    # ---- direita: o que ela faz e onde estudou, do alto da pagina
+    td = f.etiqueta(DIR, 130, "Capabilities")
     blocos = [
         ("AI & automation", ["Scheduled agents · Claude Code",
                              "Reusable skills & workflows",
