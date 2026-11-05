@@ -167,9 +167,11 @@ def pagina_um(c):
                 "ROAS. And I build the system behind it, from the landing pages "
                 "to the AI agents that carry most of the daily production.")
     t = f.texto(ESQ, t + 14,
-                "Six years in a family business, a marketing internship at "
-                "L’Oréal and an independent visual arts practice inform "
-                "how I combine commercial judgement with storytelling.")
+                "Before this: six years professionalising a family food "
+                "business, where I built trade marketing from zero, led a "
+                "team of 14 and put in the ERP; brand management at L’Oréal; "
+                "and four years as a working visual artist, which is where "
+                "the eye comes from.")
 
     t = f.etiqueta(ESQ, t + 26, "Current role")
     c.setFillColor(TINTA)
