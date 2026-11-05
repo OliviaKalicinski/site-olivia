@@ -18,6 +18,8 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
+import conteudo as C
+
 AQUI = Path(__file__).parent
 SAIDA = AQUI / "Olivia_Kalicinski_CV.pdf"
 FOTO = AQUI / "foto-aprovada.jpg"   # a mesma do CV aprovado: quadrada, plano aberto
@@ -36,9 +38,9 @@ ESQ_W = 300
 DIR = 378                       # coluna estreita: foto e fichas
 DIR_W = LARGURA - MARGEM - DIR  # 175.28
 
-SITE = "olivia-kalicinski.vercel.app"
-LINKEDIN = "linkedin.com/in/olivia-kalicinski"
-EMAIL = "olivia.kalicinski@gmail.com"
+SITE = C.SITE
+LINKEDIN = C.LINKEDIN
+EMAIL = C.EMAIL
 
 
 # ---------------------------------------------------------------- utilidades
@@ -160,49 +162,22 @@ def pagina_um(c):
 
     # ---- coluna da esquerda
     t = f.etiqueta(ESQ, 196, "Profile")
-    t = f.texto(ESQ, t + 11,
-                "I launch DTC brands and run the channels that bring customers "
-                "in: paid media, creators, lifecycle and conversion. I own the "
-                "acquisition P&L and decide by unit economics, not by platform "
-                "ROAS. And I build the system behind it, from the landing pages "
-                "to the AI agents that carry most of the daily production.")
-    t = f.texto(ESQ, t + 14,
-                "Before this: six years professionalising a family food "
-                "business, where I built trade marketing from zero, led a "
-                "team of 14 and put in the ERP; a marketing internship at L’Oréal; "
-                "and four years as a working visual artist, which is where "
-                "the eye comes from.")
+    t = f.texto(ESQ, t + 11, C.PERFIL[0])
+    t = f.texto(ESQ, t + 14, C.PERFIL[1])
 
     t = f.etiqueta(ESQ, t + 26, "Current role")
     c.setFillColor(TINTA)
     c.setFont("Helvetica-Bold", 13)
-    c.drawString(ESQ, y(t + 23), "Head of Growth")
+    c.drawString(ESQ, y(t + 23), C.CARGO)
     c.setFillColor(VERMELHO)
     c.setFont("Helvetica", 8.4)
-    c.drawString(ESQ, y(t + 36), "Lets Fly / Comida de Dragão")
-    c.drawString(ESQ, y(t + 47.5), "Jan 2025 – present · Brazil")
+    c.drawString(ESQ, y(t + 36), C.EMPRESA)
+    c.drawString(ESQ, y(t + 47.5), C.PERIODO)
     t = t + 47.5
 
-    t = f.texto(ESQ, t + 13,
-                "Launched the DTC brand of an insect-protein biotech (BSF treats and "
-                "supplements for dogs and cats). Built and led a four-person team "
-                "across paid media, creative, creators and CRM; own acquisition, "
-                "CRO, retention and the Shopify storefront.")
+    t = f.texto(ESQ, t + 13, C.RESUMO_CARGO)
 
-    bullets = [
-        "Shifted the revenue mix: B2B fell from 87% of revenue (Jan–Apr "
-        "2025) as DTC and resale reached 67% (Jan–Apr 2026); B2C revenue "
-        "grew more than tenfold between the two periods.",
-        "Built a national customer base: 5,077 buyers in 598 municipalities "
-        "across 26 states; 15.1% bought more than once.",
-        "Built an in-house creator programme: 233 active partners across 25 "
-        "Brazilian states.",
-        "Rebuilt a landing page: initiated-checkout rate rose from 1.0% to "
-        "5.9%, and average time on page from 3.1s to 12.2s.",
-        "Found one ad driving 29 of 63 purchases on 13% of spend and fixed "
-        "its landing page: weekly purchases rose from 34 to 40 and CPA fell "
-        "7% in a single week.",
-    ]
+    bullets = C.RESULTADOS[:C.CORTE_PAGINA_1]
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
     fim_esquerda = t
@@ -236,10 +211,7 @@ def pagina_um(c):
 
     t = f.etiqueta(DIR, t + 13, "Languages")
     t += 11
-    for idioma, nivel in [("Portuguese", "native"),
-                          ("English", "full professional"),
-                          ("German", "intermediate"),
-                          ("Spanish", "elementary")]:
+    for idioma, nivel in C.IDIOMAS:
         c.setFillColor(TINTA)
         c.setFont("Helvetica", 8.2)
         c.drawString(DIR, y(t + 8.2), idioma)
@@ -270,46 +242,14 @@ def pagina_dois(c):
                              "Hands-on execution.")
 
     t = f.etiqueta(ESQ, 130, "Selected growth results / Lets Fly")
-    resultados = [
-        "Fixed measurement: purchase events firing before payment inflated "
-        "ROAS by about 12% (250 orders), and Meta's cross-domain tracking "
-        "identified only 57% of purchases. With both fixed, budget is now "
-        "allocated by contribution margin per landing page.",
-        "Designed and run an AI agent system for marketing operations: six "
-        "automated monitors (budget, carts, links, product claims, accounts, "
-        "attribution) feeding one morning brief, plus 15 custom agent skills "
-        "that encode the brand's rules. Also build the brand's 20+ "
-        "React/TypeScript pages, dashboards and GA4 tracking.",
-    ]
+    resultados = C.RESULTADOS[C.CORTE_PAGINA_1:]
     for texto in resultados:
         t = f.bullet(ESQ, t + 12, texto)
 
     # ---- esquerda: os resultados seguem nos empregos anteriores
     te = f.etiqueta(ESQ, t + 30, "Earlier experience")
-    cargos = [
-        ("Visual Artist", "Independent / Jan 2021 – Feb 2025",
-         "Ceramics, photography and installation. Awarded for video at "
-         "Festival do Minuto 2024 (Nano Minuto). Selected twice on full "
-         "scholarship: the Casero Art Residency and a critical mentorship "
-         "with André Penteado. Exhibitions at Casa da Escada Colorida and "
-         "EAV Parque Lage, plus commissioned photography and video."),
-        ("Project & Marketing Manager", "Sítio Solidão / Apr 2015 – May 2021",
-         "Professionalised a family food business. Created the trade "
-         "marketing department from scratch and hired and trained a team of "
-         "14. Ran PR in-house and earned national coverage, including Globo "
-         "Rural and O Globo magazine; the cheeses won Maravilhas "
-         "Gastronômicas do Rio de Janeiro twice, in 2015 and 2016. "
-         "Implemented the ERP and automated "
-         "manual routines years before AI tooling, cutting the work the team "
-         "repeated every week. Managed key retail accounts including Zona "
-         "Sul and Hortifruti."),
-        ("Trainee / Recruitment & Commercial", "Airswift / Feb 2014 – Mar 2015",
-         "Recruitment and client-facing commercial work. Training in Houston "
-         "with international teams."),
-        ("DMI Intern / Garnier", "L’Oréal / Oct 2012 – Apr 2013",
-         "Global skincare and deodorant product concepts, packaging and "
-         "campaign briefs, market analysis and consumer research."),
-    ]
+    cargos = [(tit, f"{onde} / {quando}", txt)
+              for tit, onde, quando, txt in C.EXPERIENCIAS]
     for titulo, onde, texto in cargos:
         te += 16
         c.setFillColor(VERMELHO)
@@ -325,18 +265,7 @@ def pagina_dois(c):
     # ---- direita: desce para terminar junto com a coluna da esquerda
     alt_direita = 220.4 + 191.0
     td = f.etiqueta(DIR, max(130, te - alt_direita), "Capabilities")
-    blocos = [
-        ("AI & automation", ["Scheduled agents · Claude Code",
-                             "Reusable skills & workflows",
-                             "Human-in-the-loop controls"]),
-        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
-                    "Paid media: Meta, Google, TikTok",
-                    "Creator & affiliate programmes",
-                    "Segmentation & A/B testing"]),
-        ("Data & build", ["Attribution · LTV · cohorts",
-                          "GA4 · UTMs · SQL · dashboards",
-                          "Shopify · React · TypeScript · Git"]),
-    ]
+    blocos = C.CAPACIDADES
     for titulo, itens in blocos:
         td += 14
         c.setFillColor(VERMELHO)
@@ -350,16 +279,7 @@ def pagina_dois(c):
             td += 11.4
 
     td = f.etiqueta(DIR, td + 18, "Education")
-    formacao = [
-        ("PUC-Rio / 2016",
-         "Postgraduate, Governance in Family Businesses"),
-        ("Ibmec / 2010 – 2013",
-         "Bachelor of Business Administration"),
-        ("Art & development",
-         "Parque Lage; Casero residency; critical mentorships with André "
-         "Penteado and Ana Elisa Lizidia, both on scholarship, and with "
-         "Bruno Miguel."),
-    ]
+    formacao = C.FORMACAO
     for titulo, texto in formacao:
         td += 15
         c.setFillColor(VERMELHO)
