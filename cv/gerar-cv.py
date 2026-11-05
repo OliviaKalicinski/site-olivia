@@ -20,7 +20,7 @@ from reportlab.pdfgen import canvas
 
 AQUI = Path(__file__).parent
 SAIDA = AQUI / "Olivia_Kalicinski_CV.pdf"
-FOTO = AQUI / "foto.jpg"
+FOTO = AQUI / "foto-aprovada.jpg"   # a mesma do CV aprovado: quadrada, plano aberto
 FOTO_QUADRADA = AQUI / "foto-quadrada.jpg"
 
 LARGURA, ALTURA = A4            # 595.28 x 841.89 pt
@@ -185,9 +185,9 @@ def pagina_um(c):
                 "acquisition, CRO, retention and the Shopify storefront.")
 
     bullets = [
-        "Inverted where company revenue comes from: B2B was 87% of it in "
-        "Jan–Apr 2025; in the same months of 2026, DTC and resale are 67% "
-        "and B2C grew more than tenfold.",
+        "Ran the company's shift from B2B to direct-to-consumer: B2B was 87% "
+        "of revenue in Jan–Apr 2025; in the same months of 2026, DTC and "
+        "resale are 67% and B2C grew more than tenfold.",
         "Built an in-house creator programme instead of hiring an agency: "
         "233 active partners across 25 Brazilian states.",
         "Rebuilt a landing page: initiated checkout rose from 1.0% to 5.9%, "
