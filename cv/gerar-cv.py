@@ -163,7 +163,9 @@ def pagina_um(c):
     t = f.texto(ESQ, t + 11,
                 "I launch and grow DTC businesses, connecting paid acquisition, "
                 "creator-led creative, lifecycle and conversion. I lead the team, "
-                "own the acquisition P&L and build the technology behind the work.")
+                "own the acquisition P&L and build the technology behind the work, "
+                "including AI agent workflows that let a small team run every "
+                "growth channel.")
     t = f.texto(ESQ, t + 14,
                 "Six years in a family business, a marketing internship at "
                 "L’Oréal and an independent visual arts practice inform "
@@ -180,31 +182,24 @@ def pagina_um(c):
     t = t + 47.5
 
     t = f.texto(ESQ, t + 13,
-                "Launched the DTC brand of an insect-protein biotech. Lead four "
-                "people across paid media, creative, creators and CRM; own "
-                "acquisition, CRO, retention and the Shopify storefront.")
+                "Launched the DTC brand of an insect-protein biotech (BSF treats and "
+                "supplements for dogs and cats). Built and led a four-person team "
+                "across paid media, creative, creators and CRM; own acquisition, "
+                "CRO, retention and the Shopify storefront.")
 
     bullets = [
-        "Ran the company's shift from B2B to direct-to-consumer: B2B was 87% "
-        "of revenue in Jan–Apr 2025; in the same months of 2026, DTC and "
-        "resale are 67% and B2C grew more than tenfold.",
-        "Built an in-house creator programme instead of hiring an agency: "
-        "233 active partners across 25 Brazilian states.",
-        "Rebuilt a landing page: initiated checkout rose from 1.0% to 5.9%, "
-        "attention on the page from 3.1s to 12.2s.",
-        "Run the business on 17 scheduled AI agents and 50+ reusable skills "
-        "I wrote: they watch the ad accounts, draft the work and write "
-        "decisions back to a knowledge base.",
-        "Build and maintain 20+ React/TypeScript landing pages, dashboards "
-        "and GA4 tracking.",
+        "Shifted the revenue mix: B2B fell from 87% of revenue (Jan–Apr "
+        "2025) as DTC and resale reached 67% (Jan–Apr 2026); B2C revenue "
+        "grew more than tenfold between the two periods.",
+        "Built a national customer base: 5,077 buyers in 598 municipalities "
+        "across 26 states; 15.1% bought more than once.",
+        "Built an in-house creator programme: 233 active partners across 25 "
+        "Brazilian states.",
+        "Rebuilt a landing page: initiated-checkout rate rose from 1.0% to "
+        "5.9%, and average time on page from 3.1s to 12.2s.",
     ]
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
-
-    t = f.etiqueta(ESQ, t + 24, "Selected growth results")
-    f.bullet(ESQ, t + 13,
-             "Reached 5,077 buyers in 598 municipalities across 26 Brazilian "
-             "states; 15.1% of them bought more than once.")
 
     # ---- coluna da direita
     # a altura sai da proporcao do arquivo: esticar a foto deforma o rosto
@@ -267,18 +262,18 @@ def pagina_dois(c):
     largura_toda = LARGURA - MARGEM * 2
     t = f.etiqueta(ESQ, 130, "Selected growth results / Lets Fly")
     resultados = [
-        "Found the purchase event firing on order creation instead of "
-        "payment, which inflated every platform ROAS by about 12%, and the "
-        "Meta click id being dropped between domains, leaving only 57% of "
-        "purchases identified. Both fixed in code; contribution margin per "
-        "landing page is now the budgeting rule.",
-        "Identified an ad driving 29 of 63 purchases on 13% of spend. Fixing "
-        "its destination helped lift weekly purchases from 34 to 40 and "
-        "cut CPA by 7% in a single week.",
-        "Diagnosed misleading free-shipping copy at checkout: the banner "
-        "promised free shipping just above the band where carts were "
-        "dropping. One sentence changed; abandonment in that band fell "
-        "from 53.7% to 30.0%.",
+        "Found one ad driving 29 of 63 purchases on 13% of spend and fixed "
+        "its landing page: weekly purchases rose from 34 to 40 and CPA fell "
+        "7% in a single week.",
+        "Fixed measurement: purchase events firing before payment inflated "
+        "ROAS by about 12% (250 orders), and Meta's cross-domain tracking "
+        "identified only 57% of purchases. With both fixed, budget is now "
+        "allocated by contribution margin per landing page.",
+        "Designed and run an AI agent system for marketing operations: six "
+        "automated monitors (budget, carts, links, product claims, accounts, "
+        "attribution) feeding one morning brief, plus 15 custom agent skills "
+        "that encode the brand's rules. Also build the brand's 20+ "
+        "React/TypeScript pages, dashboards and GA4 tracking.",
     ]
     for texto in resultados:
         t = f.bullet(ESQ, t + 12, texto, largura=largura_toda)
