@@ -15,7 +15,7 @@ EMAIL = "olivia.kalicinski@gmail.com"
 SITE = "olivia-kalicinski.vercel.app"
 LINKEDIN = "linkedin.com/in/olivia-kalicinski"
 LOCAL = "Rio de Janeiro, Brazil · GMT-3"
-TELEFONE = ""          # preencher com +55 e o numero: o leitor automatico conta isso
+TELEFONE = "+55 21 98186-1134"
 ARRANJO = ("Brazil-based contractor. Open to international remote "
            "opportunities.")
 

@@ -191,11 +191,12 @@ def pagina_um(c):
                 preserveAspectRatio=True, anchor="c", mask=None)
 
     # a coluna estreita desce para terminar junto com a larga
-    alt_bloco = 71.4 + 84.4 + 64.1
+    alt_bloco = 71.4 + 11.6 + 84.4 + 64.1   # a linha do telefone entrou no Contact
     topo_bloco = max(foto_topo + foto_h + 20, fim_esquerda - alt_bloco)
     t = f.etiqueta(DIR, topo_bloco, "Contact")
     t += 11
     linhas = [(EMAIL, f"mailto:{EMAIL}"),
+              (C.TELEFONE, None),
               (LINKEDIN, f"https://{LINKEDIN}"),
               ("See the full portfolio", f"https://{SITE}"),
               ("Rio de Janeiro, Brazil · GMT-3", None)]
