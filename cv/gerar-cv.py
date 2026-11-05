@@ -169,7 +169,7 @@ def pagina_um(c):
     t = f.texto(ESQ, t + 14,
                 "Before this: six years professionalising a family food "
                 "business, where I built trade marketing from zero, led a "
-                "team of 14 and put in the ERP; brand management at L’Oréal; "
+                "team of 14 and put in the ERP; a marketing internship at L’Oréal; "
                 "and four years as a working visual artist, which is where "
                 "the eye comes from.")
 
@@ -205,6 +205,7 @@ def pagina_um(c):
     ]
     for texto in bullets:
         t = f.bullet(ESQ, t + 12, texto)
+    fim_esquerda = t
 
     # ---- coluna da direita
     # a altura sai da proporcao do arquivo: esticar a foto deforma o rosto
@@ -214,7 +215,10 @@ def pagina_um(c):
     c.drawImage(str(FOTO), DIR, y(foto_topo + foto_h), DIR_W, foto_h,
                 preserveAspectRatio=True, anchor="c", mask=None)
 
-    t = f.etiqueta(DIR, foto_topo + foto_h + 20, "Contact")
+    # a coluna estreita desce para terminar junto com a larga
+    alt_bloco = 71.4 + 84.4 + 64.1
+    topo_bloco = max(foto_topo + foto_h + 20, fim_esquerda - alt_bloco)
+    t = f.etiqueta(DIR, topo_bloco, "Contact")
     t += 11
     linhas = [(EMAIL, f"mailto:{EMAIL}"),
               (LINKEDIN, f"https://{LINKEDIN}"),
@@ -248,27 +252,6 @@ def pagina_um(c):
                 "Brazil-based contractor. Open to international remote "
                 "opportunities.", largura=DIR_W)
 
-    t = f.etiqueta(DIR, t + 17, "Capabilities")
-    blocos = [
-        ("AI & automation", ["Scheduled agents · Claude Code",
-                             "Reusable skills & workflows",
-                             "Human-in-the-loop controls"]),
-        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
-                    "Paid media: Meta, Google, TikTok",
-                    "Creator & affiliate programmes",
-                    "Segmentation & A/B testing"]),
-    ]
-    for titulo, itens in blocos:
-        t += 12
-        c.setFillColor(VERMELHO)
-        c.setFont("Helvetica-Bold", 9)
-        c.drawString(DIR, y(t + 9), titulo)
-        t += 12
-        c.setFillColor(TINTA)
-        c.setFont("Helvetica", 8.2)
-        for item in itens:
-            c.drawString(DIR, y(t + 8.2), item)
-            t += 10.8
 
     f.rodape(1)
     c.showPage()
@@ -339,17 +322,34 @@ def pagina_dois(c):
         te += 10
         te = f.texto(ESQ, te + 4, texto, corpo=8.4)
 
-    # ---- direita: ferramentas e formacao
-    td = f.etiqueta(DIR, 130, "Data & build")
-    td += 13
-    c.setFillColor(TINTA)
-    c.setFont("Helvetica", 8.2)
-    for item in ["Attribution · LTV · cohorts", "GA4 · UTMs · SQL",
-                 "Dashboards · Shopify", "React · TypeScript · Git"]:
-        c.drawString(DIR, y(td + 8.2), item)
-        td += 11.4
+    # ---- direita: desce para terminar junto com a coluna da esquerda
+    alt_direita = 220.4 + 191.0
+    td = f.etiqueta(DIR, max(130, te - alt_direita), "Capabilities")
+    blocos = [
+        ("AI & automation", ["Scheduled agents · Claude Code",
+                             "Reusable skills & workflows",
+                             "Human-in-the-loop controls"]),
+        ("Growth", ["Lifecycle & retention", "CRO & landing pages",
+                    "Paid media: Meta, Google, TikTok",
+                    "Creator & affiliate programmes",
+                    "Segmentation & A/B testing"]),
+        ("Data & build", ["Attribution · LTV · cohorts",
+                          "GA4 · UTMs · SQL · dashboards",
+                          "Shopify · React · TypeScript · Git"]),
+    ]
+    for titulo, itens in blocos:
+        td += 14
+        c.setFillColor(VERMELHO)
+        c.setFont("Helvetica-Bold", 9)
+        c.drawString(DIR, y(td + 9), titulo)
+        td += 13
+        c.setFillColor(TINTA)
+        c.setFont("Helvetica", 8.2)
+        for item in itens:
+            c.drawString(DIR, y(td + 8.2), item)
+            td += 11.4
 
-    td = f.etiqueta(DIR, td + 16, "Education")
+    td = f.etiqueta(DIR, td + 18, "Education")
     formacao = [
         ("PUC-Rio / 2016",
          "Postgraduate, Governance in Family Businesses"),
