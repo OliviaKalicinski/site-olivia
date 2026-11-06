@@ -258,6 +258,21 @@ body{background:var(--papel);color:var(--tinta);font-family:var(--disp);
   .cor{-webkit-mask-image:none;mask-image:none}
   .cursor{transition:none}
 }
+
+/* ---- o que dá para abrir: a prateleira de links da porta Work ---- */
+.feito{margin:clamp(34px,6vh,60px) 0 0;padding-top:clamp(24px,3.5vh,36px);
+  border-top:1px solid #e2dccb}
+.feito h3{font-family:var(--disp);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#8b8577;margin:0 0 clamp(16px,2.4vh,24px);font-weight:400}
+.dentro .feito ul{list-style:none;margin:0;padding:0}
+.dentro .feito ul li{margin:0 0 clamp(14px,2vh,20px);padding:0}
+.dentro .feito ul li::before{content:none;display:none}
+.feito a{display:inline-block;font-family:var(--nome);font-size:clamp(17px,2vw,20px);
+  font-weight:600;color:var(--tinta);text-decoration:none;
+  border-bottom:1px solid #c9c2ae;padding-bottom:1px;transition:border-color 160ms var(--corpo)}
+.feito a:hover,.feito a:focus-visible{border-bottom-color:var(--tinta)}
+.feito a::after{content:" \2197";font-size:.78em;color:#8b8577}
+.feito p{margin:4px 0 0;font-size:clamp(14px,1.55vw,16px);line-height:1.5;color:#55503f}
 </style>
 
 <div class="pagina">
@@ -619,18 +634,27 @@ palco.addEventListener('pointerleave', ()=>{ mancha(50,50,0); cursor.classList.r
 /* ---- o texto de cada porta ---- */
 const DENTRO={
   codigo:{ titulo:'Work', longo:true, texto:[
-    'Comida de Drag\u00e3o is a Brazilian pet-food brand made from insect protein: the parent company raises black soldier fly larvae on organic waste and turns them into food for dogs, cats and reptiles. Nearly everyone in that industry sells B2B. Selling it straight to the people who own the animals is a category that did not exist here.',
-    'In January 2025, when I arrived, 87% of the company\u2019s revenue came from a handful of those B2B contracts. Today direct-to-consumer and resale are two thirds of it. I built that route: the brand did not exist, and I led it to market.',
-    'I am its Head of Growth. I own the acquisition P&L, I lead a team of four, and I built the system that reads it.',
+    'Comida de Drag\u00e3o is a Brazilian direct-to-consumer pet-food brand. The parent company breeds black soldier fly larvae on organic waste and turns them into protein for dogs, cats and reptiles. Brazil has no culture of eating insects, so the work is to make people want something they find disgusting. We never hide the insect. We own it.',
+    'In January 2025, when I arrived, 87% of revenue came from a handful of B2B contracts that predated me. Today direct and resale are two thirds of it. The brand did not exist when I got there: I built it and led it to market.',
+    'I am its Head of Growth. I own the acquisition P&L, I lead four people, and I built the system that reads it.',
+    'Nobody had measured this category before us, so there was no benchmark to borrow and nothing to compare a bad week against. That is the reason the system exists: until you can see who buys and why, the whole thing stays abstract and you end up deciding on opinion.',
     'What I am proudest of is measurement I fixed rather than growth I claimed.',
     'The purchase event was firing when an order was created, not when it was paid. Every platform ROAS in the company was inflated by about 12%, measured across 250 orders: 10% cancelled, 2% refunded.',
     'The Meta click id was being dropped in the jump between domains, so only 57% of purchases came back identified; the rest returned as modelling. About 35% of landing-page traffic was not human: desktop sessions lasting just over a second, converting at zero, dragging down the denominator of every page. And the source of a sale was frozen at the first click and never overwritten, so the channel spending the money always looked smaller than it was.',
     'One channel died for 75 days without an error anywhere. A platform migration stopped the shop emitting its \u201corder complete\u201d event, and the review tool was waiting on that event to fire fourteen days later. It sent nothing, received nothing, and every dashboard said \u201cenabled\u201d. That became a standing rule: configured and working are different claims, and only the counter settles it.',
-    'The creator programme is built in-house, with no agency: 2,310 creators approached, 233 active partners today, across 25 states. Measuring it taught me two things. The channel grows by width, not height: each creator sells one to three times a week, steadily, and it tripled when four people selling became sixteen, not because anyone got better. And counting it by coupon underestimated it by an order of magnitude: one creator had 107 purchases attributed on the platform against 26 orders carrying her code.',
-    'I replaced return on ad spend with contribution margin per landing page as the budget rule, so each page carries its own cost ceiling, drawn from its real ticket rather than its list price. Under the right ceiling, an ad that had been dismissed as too expensive turned out to be the second most profitable in the account.',
+    'I replaced return on ad spend with contribution margin per landing page as the budget rule, so each page carries its own cost ceiling, drawn from its real ticket rather than its list price. Under the right ceiling, an ad that had been dismissed as too expensive turned out to be the second most profitable in the account. The other half of the same rule is LTV over CAC read by channel, on a twelve-month window, with CAC counting media only. I retired my own blended number when I found it was flattering me.',
+    'Retention runs on a ninety-day rule I wrote, and 15.1% of customers buy again. I also stopped the team reading repeat purchase by coupon: one creator had 107 purchases attributed on the platform against 26 orders carrying her code.',
+    'The creator programme is built in-house, with no agency: 2,310 creators approached, 233 active partners today, across 25 states. Measuring it taught me that the channel grows by width, not height. Each creator sells one to three times a week, steadily, and it tripled when four people selling became sixteen, not because anyone got better.',
     'An ad set born big does not learn. The ones that start small bring their cost per thousand impressions down by a third within a week; the ones that start ten times larger stay flat or climb. If the cost has not moved by the fifth day, I stop it rather than feed it.',
-    'What I run, I built: a React/TypeScript portal with 20+ landing pages and 564 commits, the Shopify storefront, the dashboards, the GA4 and UTM tracking implementation, and about 36 scheduled agents that read the accounts every morning and flag what moved.',
-    'Most growth work is reading numbers. Some of it is finding out the numbers are wrong.' ]},
+    'What I run, I built: a React and TypeScript portal with more than twenty landing pages and 564 commits, the Shopify storefront, the dashboards, the GA4 and UTM tracking, and the agents that read the accounts every morning and flag what moved. Four people cannot do all of that by hand, so I taught myself to build the thing that does. I am self-taught in every part of it.',
+    'Most growth work is reading numbers. Some of it is finding out the numbers are wrong.' ],
+    feito:{ titulo:'Open the work', itens:[
+      ['https://caverna.comidadedragao.com.br','The hub I built','React and TypeScript, more than twenty landing pages, 564 commits. Every page, API and marketplace in one system.'],
+      ['https://caverna.comidadedragao.com.br/curiosidade','The page I rebuilt','Session to checkout went from 1.0% to 5.9%, and time on page from 3.1s to 12.2s, in a month when the rest of the account was falling.'],
+      ['https://caverna.comidadedragao.com.br/quizzes','The quiz funnel','Eight quizzes across eight dimensions, built to find out who buys and why in a category with no benchmark.'],
+      ['https://caverna.comidadedragao.com.br/quero-ser-dragao','The creator programme','Where the partners come in. 2,310 approached, 233 active today across 25 states, no agency.'],
+      ['https://www.comidadedragao.com.br','The store','Six products and eight kits on Shopify. None of them existed before January 2025.'],
+      ['https://www.instagram.com/comidadedragao/','The brand in public','The voice, the creators and the content, from 500 followers to around nineteen thousand.'] ]}},
 
   farm:{ titulo:'Farm', texto:[
     'Sítio Solidão, the family artisanal cheese company, founded 1987 in Miguel Pereira. Six years there, from 2015 to 2021.',
@@ -662,7 +686,8 @@ const DENTRO={
     'In 2021 I stopped. My son had been born, and becoming his mother made me look again at where my life was going. I moved fully into art: clay moulded and fired in open pits, photography, printmaking, installation. Four years of it, with mentorships, a residency and a prize. I did not treat it as a pause.',
     'In 2025 I came back to growth, to build a brand that did not exist yet. Today I am Head of Growth at Comida de Drag\u00e3o: I own the acquisition P&L, lead a team of four, and build the system that reads it.',
     'Looking back, it has been one question the whole time. The thesis asked how a symbol makes someone decide. The dairy asked what happens in the three seconds in front of a shelf. The clay asks what we throw away and what that says about us. Growth asks the same thing with a number attached, every morning.',
-    'I am looking for a remote Head of Growth or Growth Lead role with an international team. Brazilian citizen, based in Rio de Janeiro (GMT-3). I don\u2019t hold US work authorization and I\u2019m not seeking sponsorship. I work as an independent contractor, or through an employer of record.' ]},
+    'I am looking for a remote growth or marketing role with an international team. Brazilian citizen, based in Rio de Janeiro, on Brazil time, which covers the full US business day. I started my career as a trainee in Houston, and I would like to work with a US team again.',
+    'I do not hold US work authorization and I am not seeking sponsorship. I work as an independent contractor, or through an employer of record.' ]},
 
   joaquim:{ titulo:'Joaquim', foto:'img/joaquim.jpg', alt:'Joaquim at the sea',
     texto:[
@@ -719,6 +744,9 @@ function abreDentro(id){
               + (d.foto ? '<figure class="quadro-foto"><img class="retrato" src="'+d.foto+
                           '" alt="'+(d.alt||'')+'"></figure>' : '')
               + '<div class="corpo">'+d.texto.map(t=>'<p>'+t+'</p>').join('')+'</div></div>'
+              + (d.feito ? '<div class="feito"><h3>' + d.feito.titulo + '</h3><ul>'
+                  + d.feito.itens.map(i=>'<li><a href="'+i[0]+'" target="_blank" rel="noopener">'+i[1]+'</a><p>'+i[2]+'</p></li>').join('')
+                  + '</ul></div>' : '')
               + (d.galeria ? '<div class="galeria">'+Array.from({length:d.galeria},(_,i)=>{
                   const n=String(i+1).padStart(2,'0'), fi=FICHAS[i]||['Untitled','2024',''];
                   return '<button class="obra'+(fi[3]?' par':'')+'" type="button" data-n="'+n+'">'+
