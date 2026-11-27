@@ -36,9 +36,10 @@ EMPRESA = "Lets Fly / Comida de Dragão"
 PERIODO = "Jan 2025 – present · Brazil"
 RESUMO_CARGO = (
     "Launched the DTC brand of an insect-protein biotech (BSF treats and "
-    "supplements for dogs and cats). Built and led a four-person team across "
+    "supplements for dogs and cats). Built and led a five-person team across "
     "paid media, creative, creators and CRM; own acquisition, CRO, retention "
-    "and the Shopify storefront.")
+    "and the Shopify storefront. The brand pitched on Shark Tank Brasil "
+    "(season 11).")
 
 # os quatro primeiros abrem a pagina 1 da versao bonita
 RESULTADOS = [
@@ -49,30 +50,37 @@ RESULTADOS = [
     "across 26 states; 15.1% bought more than once.",
     "Built an in-house creator programme: 233 active partners across 25 "
     "Brazilian states.",
-    "Rebuilt a landing page: initiated-checkout rate rose from 1.0% to 5.9%, "
+    "Run the lifecycle across email and WhatsApp: cart recovery at 11.9% and "
+    "90-day cohort repurchase at 14.5%, two of the five numbers I am "
+    "accountable for, alongside CAC and checkout close rate.",
+    "Rebuilt a landing page: initiated-checkout rate rose from 2.1% to 5.1%, "
     "and average time on page from 3.1s to 12.2s.",
     "Found one ad driving 29 of 63 purchases on 13% of spend and fixed its "
     "landing page: weekly purchases rose from 34 to 40 and CPA fell 7% in a "
     "single week.",
+    "Decide where the marketing budget is invested: replaced platform ROAS "
+    "with contribution margin per landing page, so every page carries its own "
+    "CAC ceiling drawn from its real ticket net of product cost, shipping, "
+    "fees and tax, instead of from list price.",
     "Fixed measurement: purchase events firing before payment inflated ROAS "
     "by about 12% (250 orders), and Meta's cross-domain tracking identified "
-    "only 57% of purchases. With both fixed, budget is now allocated by "
-    "contribution margin per landing page.",
-    "Designed and run an AI agent system for marketing operations: six "
-    "automated monitors (budget, carts, links, product claims, accounts, "
-    "attribution) feeding one morning brief, plus 15 custom agent skills that "
-    "encode the brand's rules. Also build the brand's 20+ React/TypeScript "
-    "pages, dashboards and GA4 tracking.",
+    "only 57% of purchases. Both fixed in code.",
+    "Designed and run an AI agent system for marketing operations: 16 "
+    "scheduled monitors (spend, carts, links, product claims, accounts, "
+    "attribution, creator pipeline) feeding one morning brief, plus more than "
+    "90 custom agent skills that encode the brand's rules. Also build the "
+    "brand's 20+ React/TypeScript pages, dashboards and GA4 tracking.",
 ]
 CORTE_PAGINA_1 = 5      # quantos resultados cabem na pagina 1 da versao bonita
 
 EXPERIENCIAS = [
     ("Visual Artist", "Independent", "Jan 2021 – Feb 2025",
      "Ceramics, photography and installation. Awarded for video at Festival "
-     "do Minuto 2024 (Nano Minuto). Selected twice on full scholarship: the "
-     "Casero Art Residency and a critical mentorship with André Penteado. "
-     "Exhibitions at Casa da Escada Colorida and EAV Parque Lage, plus "
-     "commissioned photography and video."),
+     "do Minuto 2024 (Nano Minuto). Selected on full scholarship for a "
+     "critical mentorship at Casa da Escada Colorida. Casero Art Residency; "
+     "critical mentorships with André Penteado and Bruno Miguel. Exhibitions "
+     "at Casa da Escada Colorida and EAV Parque Lage, plus commissioned "
+     "photography and video."),
     ("Project & Marketing Manager", "Sítio Solidão", "Apr 2015 – May 2021",
      "Professionalised a family food business. Created the trade marketing "
      "department from scratch and hired and trained a team of 14. Ran PR "
@@ -86,8 +94,9 @@ EXPERIENCIAS = [
      "Recruitment and client-facing commercial work. Training in Houston "
      "with international teams."),
     ("DMI Intern / Garnier", "L’Oréal", "Oct 2012 – Apr 2013",
-     "Global skincare and deodorant product concepts, packaging and campaign "
-     "briefs, market analysis and consumer research."),
+     "Global beauty brand. Skincare and deodorant product concepts, "
+     "packaging and campaign briefs, market analysis and consumer "
+     "research."),
 ]
 
 CAPACIDADES = [
@@ -107,8 +116,8 @@ FORMACAO = [
     ("PUC-Rio / 2016", "Postgraduate, Governance in Family Businesses"),
     ("Ibmec / 2010 – 2013", "Bachelor of Business Administration"),
     ("Art & development",
-     "Parque Lage; Casero residency; critical mentorships with André "
-     "Penteado and Ana Elisa Lizidia, both on scholarship, and with Bruno "
+     "Parque Lage; Casero residency; critical mentorship with Ana Elisa "
+     "Lizidia on full scholarship, and with André Penteado and Bruno "
      "Miguel."),
 ]
 
